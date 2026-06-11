@@ -1,0 +1,32 @@
+<!DOCTYPE html> <!--Tels the browser that this is modern html-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--this allows it to work on mobile-->
+        <title>Quick Fire Trivia</title>
+        <link rel="stylesheet" href="styles.css"> <!--This links the css file-->
+    </head>
+
+    <body>
+        <script src="scripts.js" defer></script><!--This links the javascript file-->
+        <main id="game">
+            <header>
+                <h1 id="game-title">Quick Fire Trivia</h1>
+                <div id="score-display">Score: <span id="score">0</span></div>
+            </header>
+            <section id="question-card">
+                <p id="question-number">Question 1 of 5</p>
+                <h2 id="question-text">Who is Considered the Best Basketball Player Ever?</h2>
+                
+                <ul id="answer-list">
+                    <li><button class="answer-btn">Michael Jordan</button></li>
+                    <li><button class="answer-btn">Kobe Bryant</button></li>
+                    <li><button class="answer-btn">Mathew Ayala</button></li>
+                    <li><button class="answer-btn">Lebron James</button></li> 
+                </ul>
+                
+                <button id="next-btn" class="hidden"></button>
+            </section>
+        </main>
+    </body>
+</html>
