@@ -1,5 +1,4 @@
-let currentIndex = 0;
-let score = 0;
+
 //--------------Phase 1---------------------------------
 //All of the unique elements aka ID's
 const gameTitle = document.getElementById("game-title");
@@ -23,3 +22,29 @@ btnsArray.forEach((button) => {
     console.log("Clicked: ", event.target.textContent);
   });
 });
+// getElementsByClassName returns an __ HTMLCollection.
+// querySelectorAll returns a ___ NodeList.
+// To use .map() on either, convert with ___Array.from(thingYouWantToConvert) or [...thingYouWantToConvert].
+//------------------Phase 2--------------------------
+gameTitle.textContent = "⚡ Quick Fire Trivia"; //update the title
+
+console.log("First question:", questionText.textContent) // read the current questiom text and log it
+
+questionNumber.textContent = questionNumber.textContent.toUpperCase() // change the question number label to uppercase
+
+//Walk the tree –– no new selectors:
+const firstBtn = answerBtnsNodeList[0]
+const firstLi = firstBtn.parentElement
+
+console.log("The first button:", firstBtn)
+console.log("Its parent <li>:", firstLi)
+console.log("The <ul> that holds all buttons:", firstLi.parentElement)
+
+//Toggle a class on the question card:
+questionCard.classList.add("answered")
+// Look at the browser — does the card look different?
+
+questionCard.classList.remove("answered")
+// Back to normal
+
+
