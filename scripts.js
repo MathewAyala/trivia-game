@@ -1,4 +1,50 @@
+//------------------Phase 3--------------------------
+//Questions
+const questions = [{
+    text: "Who is the GREATEST basketball play of all time?",
+    answers: [
+        "Michael Jordan", 
+        "Kobe Bryant", 
+        "Mathew Ayala", 
+        "Lebron James"
+    ],
+    correct: 2,
+},
+{
+    text: "Which Anime better than Dragon Ball Z?",
+    answers: [
+        "One Piece",
+        "Jujutsu Kaisen",
+        "Spiritied Away",
+        "Nothing (JJK Fire Tho)"
+    ],
+    correct: 3,
+},
+]
 
+let currentIndex = 0;
+let score = 0;
+
+function loadQuestion(index) {
+  const currentQuestion = questions[index];
+
+  // 2. Update questionNumber.textContent — should read "Question X of Y"
+  //    hint: use index + 1 for the display number, questions.length for the total
+  questionNumber.textContent = "Question" + questions[index+1] + "of" + questions[index.length]
+  // 3. Update questionText.textContent with the question's text
+  questionText.textContent = currentQuestion;
+  // 4. Loop over the four answer buttons and for each one:
+  //    - Set its textContent to the matching answer from the question object
+  //    - Reset its className back to "answer-btn" to clear any leftover .correct / .wrong / .disabled
+  //    hint: convert answerBtnsNodeList to a real array first, then use forEach
+  for (let i = 0; i < questions.length; i++){
+      
+  }
+  // 5. Hide the next button
+
+  // 6. Remove the "answered" class from questionCard
+  
+}
 //--------------Phase 1---------------------------------
 //All of the unique elements aka ID's
 const gameTitle = document.getElementById("game-title");
@@ -19,8 +65,9 @@ const btnsArray = Array.from(answerBtnsNodeList); //created the array so that I 
 
 btnsArray.forEach((button) => {
   ("click", (event) => {
-    console.log("Clicked: ", event.target.textContent);
+    console.log("Clicked: ", event.answers.textContent);
   });
+  
 });
 // getElementsByClassName returns an __ HTMLCollection.
 // querySelectorAll returns a ___ NodeList.
