@@ -25,26 +25,6 @@ const questions = [{
 let currentIndex = 0;
 let score = 0;
 
-function loadQuestion(index) {
-  const currentQuestion = questions[index];
-
-  // 2. Update questionNumber.textContent — should read "Question X of Y"
-  //    hint: use index + 1 for the display number, questions.length for the total
-  questionNumber.textContent = "Question" + questions[index+1] + "of" + questions[index.length]
-  // 3. Update questionText.textContent with the question's text
-  questionText.textContent = currentQuestion;
-  // 4. Loop over the four answer buttons and for each one:
-  //    - Set its textContent to the matching answer from the question object
-  //    - Reset its className back to "answer-btn" to clear any leftover .correct / .wrong / .disabled
-  //    hint: convert answerBtnsNodeList to a real array first, then use forEach
-  for (let i = 0; i < questions.length; i++){
-      
-  }
-  // 5. Hide the next button
-
-  // 6. Remove the "answered" class from questionCard
-  
-}
 //--------------Phase 1---------------------------------
 //All of the unique elements aka ID's
 const gameTitle = document.getElementById("game-title");
@@ -72,6 +52,31 @@ btnsArray.forEach((button) => {
 // getElementsByClassName returns an __ HTMLCollection.
 // querySelectorAll returns a ___ NodeList.
 // To use .map() on either, convert with ___Array.from(thingYouWantToConvert) or [...thingYouWantToConvert].
+//---------------Phase 3--------------------------------------
+function loadQuestion(index) {
+  const currentQuestion = questions[index];
+
+  // 2. Update questionNumber.textContent — should read "Question X of Y"
+  //    hint: use index + 1 for the display number, questions.length for the total
+  questionNumber.textContent = "Question " + (index + 1)  + " of " + (questions.length)
+  // 3. Update questionText.textContent with the question's text
+  questionText.textContent = currentQuestion.text;
+  // 4. Loop over the four answer buttons and for each one:
+  //    - Set its textContent to the matching answer from the question object
+  //    - Reset its className back to "answer-btn" to clear any leftover .correct / .wrong / .disabled
+  //    hint: convert answerBtnsNodeList to a real array first, then use forEach
+  for (let i = 0; i < currentQuestion.answers.length; i++){
+      currentQuestion.answers[i]
+      btnsArray[i].textContent = currentQuestion.answers[i]
+      btnsArray[i].className = "answer-btn";
+  }
+  // 5. Hide the next button
+  nextBtn.classList.add("hidden");
+  // 6. Remove the "answered" class from questionCard
+  questionCard.classList.remove("answered");
+}
+loadQuestion(0); 
+
 //------------------Phase 2--------------------------
 gameTitle.textContent = "⚡ Quick Fire Trivia"; //update the title
 
